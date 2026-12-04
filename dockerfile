@@ -65,5 +65,7 @@ RUN . /opt/ros/humble/setup.sh && \
 RUN echo 'source /opt/ros/humble/setup.bash' >> /root/.bashrc && \
     echo '[ -f /root/nuwave-rov/install/setup.bash ] && source /root/nuwave-rov/install/setup.bash' >> /root/.bashrc
 
+RUN bash bash_scripts/run_and_check_tests.sh
+
 ENTRYPOINT ["/ros_entrypoint.sh"]
 CMD ["bash"]
