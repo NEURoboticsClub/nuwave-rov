@@ -115,6 +115,7 @@ class Client:
 
 
 class WebBridgeNode(Node):
+
     def __init__(self, loop: asyncio.AbstractEventLoop):
         super().__init__('web_bridge')
         self._loop = loop

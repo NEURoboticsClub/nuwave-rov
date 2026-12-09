@@ -10,6 +10,7 @@ from . import ms5837_driver
 
 
 class DepthSensorNode(Node):
+
     def __init__(self):
         super().__init__('depth_sensor')
 

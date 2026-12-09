@@ -8,6 +8,7 @@ import yaml
 
 
 class JoystickIdentify(Node):
+
     def __init__(self):
         super().__init__('joystick_identify')
 

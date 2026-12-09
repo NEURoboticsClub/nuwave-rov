@@ -11,6 +11,7 @@ class PowerMonitorInitError(Exception):
 
 
 class PowerMonitorPublisher(Node):
+
     def __init__(self):
         super().__init__('power_monitor')
 

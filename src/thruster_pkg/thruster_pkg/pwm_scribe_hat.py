@@ -3,6 +3,7 @@ from .pwm_scribe_base import PWMScribeBase
 
 
 class PWMScribeHat(PWMScribeBase):
+
     def __init__(self, bus, addr):
         self.board = PCA9685(bus=bus, address=addr)
 
