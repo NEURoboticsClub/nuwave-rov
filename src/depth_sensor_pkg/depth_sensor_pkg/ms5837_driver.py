@@ -43,7 +43,6 @@ UNITS_Farenheit = 2
 UNITS_Kelvin = 3
 
 
-
 class MS5837(object):
 
     # Registers
@@ -255,10 +254,12 @@ class MS5837(object):
 
 
 class MS5837_30BA(MS5837):
+
     def __init__(self, bus=1):
         MS5837.__init__(self, MODEL_30BA, bus)
 
 
 class MS5837_02BA(MS5837):
+
     def __init__(self, bus=1):
         MS5837.__init__(self, MODEL_02BA, bus)

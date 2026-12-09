@@ -23,8 +23,8 @@ DEFAULT_IMAGE_TOPIC_PREFIX = '/camera_'
 DEFAULT_CAMERA_COUNT = 4
 
 
-
 class CrabRecognitionNode(Node):
+    
     def __init__(self):
         super().__init__('crab_recognition')
 

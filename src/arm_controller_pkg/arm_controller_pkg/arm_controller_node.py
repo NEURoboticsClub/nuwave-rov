@@ -8,8 +8,8 @@ from rclpy.node import Node
 from std_msgs.msg import Float32, Float32MultiArray
 
 
-
 class ArmController(Node):
+    
     def __init__(self):
         # ROS2 stuff
         super().__init__('arm_controller')

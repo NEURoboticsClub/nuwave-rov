@@ -9,8 +9,8 @@ from rclpy.node import Node
 from std_msgs.msg import Float32
 
 
-
 class ThrusterController(Node):
+    
     def __init__(self):
         # ROS2 stuff
         super().__init__('thruster_controller')

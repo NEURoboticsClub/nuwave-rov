@@ -5,8 +5,8 @@ from .pwm_scribe_base import PWMScribeBase
 # NOT DONE
 
 
-
 class PWMScribeArduino(PWMScribeBase):
+    
     def __init__(self, port: str, pin_map: list[int]):
         self.port = port
         self.pin_map = pin_map

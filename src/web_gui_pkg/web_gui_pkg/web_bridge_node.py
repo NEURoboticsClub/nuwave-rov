@@ -114,8 +114,8 @@ class Client:
 # --- ROS2 Node ---
 
 
-
 class WebBridgeNode(Node):
+    
     def __init__(self, loop: asyncio.AbstractEventLoop):
         super().__init__('web_bridge')
         self._loop = loop
