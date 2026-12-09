@@ -16,7 +16,7 @@ from sensor_msgs.msg import CompressedImage
 
 
 class MockCameras(Node):
-    
+
     def __init__(self, num_cameras=4, width=640, height=480, fps=30.0):
         super().__init__('mock_cameras')
         self.width = width
