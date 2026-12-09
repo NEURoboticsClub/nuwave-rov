@@ -10,6 +10,7 @@ from rclpy.qos import HistoryPolicy, QoSProfile, ReliabilityPolicy
 from sensor_msgs.msg import CompressedImage
 
 
+
 class FastCameraPublisher(Node):
     def __init__(self):
         super().__init__('camera')

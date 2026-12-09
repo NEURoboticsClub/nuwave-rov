@@ -4,10 +4,12 @@ from rclpy.node import Node
 from std_msgs.msg import Float32
 
 
+
 class PowerMonitorInitError(Exception):
     """Raised when the INA226 cannot be initialized; details are already logged."""
 
     pass
+
 
 
 class PowerMonitorPublisher(Node):
