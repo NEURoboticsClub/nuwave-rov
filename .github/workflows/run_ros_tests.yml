@@ -1,11 +1,40 @@
-name: ROS test runner
+name: ROS 2 test runner
 
-on: [push]
+on: 
+  push:
+  pull_request:
+  workflow_dispatch:
 
 jobs:
-  run_ros_tests:
-    runs-on: ubuntu-20.04
+  ros-tests:
+    runs-on: ubuntu-22.04
     steps:
-    - uses: actions/checkout@v2
-    - name: Build the docker-compose stack
-      run: cd ros_ws && docker build .
+      - uses: actions/checkout@v4
+
+      - uses: ros-tooling/setup-ros@v0.7
+        with:
+          required-ros-distributions: humble
+      
+      - name: Install system dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-opencv
+          rosdep update
+          rosdep install --from-paths src --ignore-src --rosdistro humble -y --skip-keys=cv2
+      - name: Build
+        run: |
+          source /opt/ros/humble/setup.bash
+          colcon build --symlink-install
+      
+      - name: Test
+        run: |
+          source /opt/ros/humble/setup.bash
+          source install/setup.bash
+          colcon test --event-handlers console_direct+ --return-code-on-test-failure
+      
+      - name: Show test results
+        if: always()
+        run: |
+          source /opt/ros/humble/setup.bash
+          colcon test-result --verbose
+
